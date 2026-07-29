@@ -30,12 +30,11 @@ export function AppSidebar() {
   const { auth } = useRouteContext({ from: "/_authenticated" });
   const { user } = auth;
 
-  if (!user) return null;
   return (
     <Sidebar
       variant="inset"
       collapsible="icon"
-      className={cn(isCollapsed && "items-center")}
+      className={cn(isCollapsed && "items-center", "pippo")}
     >
       <SidebarHeader
         className={cn(
@@ -51,7 +50,7 @@ export function AppSidebar() {
               <SidebarMenuButton className="w-full" asChild>
                 <Link to="/home">
                   <DynamicIcon icon={Atom} />
-                  <span className="truncate font-medium">Banca Patrimoni</span>
+                  <span className="truncate font-medium">Acme INC.</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -67,11 +66,13 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="px-2">
-        <NavUser
-          email={user.email}
-          id={user.id}
-          name={user.name ?? undefined}
-        />
+        {user && (
+          <NavUser
+            email={user.email}
+            id={user.id}
+            name={user.name ?? undefined}
+          />
+        )}
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
