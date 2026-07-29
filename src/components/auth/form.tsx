@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
@@ -8,31 +8,30 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSeparator,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import z from "zod"
-import { useForm } from "@tanstack/react-form"
-import Shake, { ShakeStyles, useShake } from "../ui/custom/shake"
-import { toast } from "sonner"
-import { GalleryVerticalEnd, KeyRound } from "lucide-react"
-import { TeamSwitcher } from "@/components/tenant-switcher"
-import { TENANTS } from "@/data/tenants"
-import { PasswordInput } from "../ui/password-input"
-import { useAppTenants } from "@/hooks/useTenants"
-import { Show } from "../ui/show"
-
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import z from "zod";
+import { useForm } from "@tanstack/react-form";
+import Shake, { ShakeStyles, useShake } from "../ui/custom/shake";
+import { toast } from "sonner";
+import { GalleryVerticalEnd, KeyRound } from "lucide-react";
+import { TeamSwitcher } from "@/components/tenant-switcher";
+import { TENANTS } from "@/data/tenants";
+import { PasswordInput } from "../ui/password-input";
+import { useAppTenants } from "@/hooks/useTenants";
+import { Show } from "../ui/show";
 
 const loginSchema = z.object({
   email: z.email().nonempty("Email obbligatoria"),
   password: z.string().nonempty(),
-})
+});
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 type LoginFormProps = {
   onLogin: (data: LoginFormValues) => void;
-  loginStatus: "error" | "idle" | "pending" | "success"
-}
+  loginStatus: "error" | "idle" | "pending" | "success";
+};
 
 export function LoginForm({
   className,
@@ -42,8 +41,8 @@ export function LoginForm({
 }: React.ComponentProps<"div"> & LoginFormProps) {
   const form = useForm({
     defaultValues: {
-      email: 'andrea.moretti@objectway.com',
-      password: 'Admin07!',
+      email: "",
+      password: "",
     },
     validators: {
       onSubmit: loginSchema,
@@ -53,16 +52,17 @@ export function LoginForm({
         onLogin(value);
       }
     },
-  })
+  });
   const { tenantsEnabled } = useAppTenants({ tenants: TENANTS });
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card className="overflow-hidden p-0">
         <CardContent className="grid p-0 md:grid-cols-2">
-          <form className="p-6 md:p-8"
+          <form
+            className="p-6 md:p-8"
             onSubmit={(e) => {
-              e.preventDefault()
-              form.handleSubmit()
+              e.preventDefault();
+              form.handleSubmit();
             }}
           >
             <CardHeader className="space-y-1 text-center mb-2 mt-4 p-0">
@@ -71,11 +71,9 @@ export function LoginForm({
                   <div className="flex size-8 items-center justify-center rounded-md">
                     <img src="/logo.png" className="size-10 object-contain" />
                   </div>
-                  <span className="sr-only">Banca Patrimoni</span>
-                  <h1 className="text-xl font-bold">ANT Dashboard</h1>
-                  <FieldDescription>
-                    Inserisci le tue credenziali o accedi tramite SSO
-                  </FieldDescription>
+                  <span className="sr-only">ACME Inc.√©</span>
+                  <h1 className="text-xl font-bold">Login</h1>
+                  <FieldDescription>Welcome to Acme INC.</FieldDescription>
                 </div>
               </Show>
               {tenantsEnabled && <TeamSwitcher tenants={TENANTS} />}
@@ -85,7 +83,7 @@ export function LoginForm({
                 name="email"
                 children={(field) => {
                   const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
+                    field.state.meta.isTouched && !field.state.meta.isValid;
                   return (
                     <Field data-invalid={isInvalid}>
                       <FieldLabel htmlFor={field.name}>Email</FieldLabel>
@@ -104,14 +102,14 @@ export function LoginForm({
                         <FieldError errors={field.state.meta.errors} />
                       )}
                     </Field>
-                  )
+                  );
                 }}
               />
               <form.Field
                 name="password"
                 children={(field) => {
                   const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
+                    field.state.meta.isTouched && !field.state.meta.isValid;
                   return (
                     <Field data-invalid={isInvalid}>
                       <FieldLabel htmlFor={field.name}>Password</FieldLabel>
@@ -130,15 +128,15 @@ export function LoginForm({
                         <FieldError errors={field.state.meta.errors} />
                       )}
                     </Field>
-                  )
+                  );
                 }}
               />
               <Button
                 type="submit"
                 className="w-full uppercase"
-                disabled={loginStatus === 'pending'}
+                disabled={loginStatus === "pending"}
               >
-                {loginStatus === 'pending' ? '...' : "Login"}
+                {loginStatus === "pending" ? "..." : "Login"}
               </Button>
               <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
                 Oppure
@@ -156,7 +154,11 @@ export function LoginForm({
           </form>
           <div className="relative hidden bg-muted md:block">
             <div className="absolute inset-0 size-full flex items-center justify-center ">
-              <img src="/login-img.png" alt="login-image" className=" object-cover dark:brightness-[0.2] dark:grayscale" />
+              <img
+                src="/login-img.png"
+                alt="login-image"
+                className=" object-cover dark:brightness-[0.2] dark:grayscale"
+              />
             </div>
           </div>
         </CardContent>
@@ -166,5 +168,5 @@ export function LoginForm({
         e la <a href="#">Privacy Policy</a>.
       </FieldDescription>
     </div>
-  )
+  );
 }

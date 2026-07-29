@@ -9,34 +9,30 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
-import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedAlarmsRouteImport } from './routes/_authenticated/alarms'
-import { Route as AuthenticatedReportRouteRouteImport } from './routes/_authenticated/report/route'
-import { Route as AuthenticatedReportListRouteImport } from './routes/_authenticated/report/list'
-import { Route as AuthenticatedReportReportKeyRouteImport } from './routes/_authenticated/report/$reportKey'
+import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
@@ -44,104 +40,48 @@ const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedAlarmsRoute = AuthenticatedAlarmsRouteImport.update({
-  id: '/alarms',
-  path: '/alarms',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedReportRouteRoute =
-  AuthenticatedReportRouteRouteImport.update({
-    id: '/report',
-    path: '/report',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedReportListRoute = AuthenticatedReportListRouteImport.update({
-  id: '/list',
-  path: '/list',
-  getParentRoute: () => AuthenticatedReportRouteRoute,
-} as any)
-const AuthenticatedReportReportKeyRoute =
-  AuthenticatedReportReportKeyRouteImport.update({
-    id: '/$reportKey',
-    path: '/$reportKey',
-    getParentRoute: () => AuthenticatedReportRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/report': typeof AuthenticatedReportRouteRouteWithChildren
-  '/alarms': typeof AuthenticatedAlarmsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/home': typeof AuthenticatedHomeRoute
   '/settings': typeof AuthenticatedSettingsRoute
-  '/report/$reportKey': typeof AuthenticatedReportReportKeyRoute
-  '/report/list': typeof AuthenticatedReportListRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
-  '/report': typeof AuthenticatedReportRouteRouteWithChildren
-  '/alarms': typeof AuthenticatedAlarmsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/home': typeof AuthenticatedHomeRoute
   '/settings': typeof AuthenticatedSettingsRoute
-  '/report/$reportKey': typeof AuthenticatedReportReportKeyRoute
-  '/report/list': typeof AuthenticatedReportListRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/login': typeof LoginRoute
-  '/_authenticated/report': typeof AuthenticatedReportRouteRouteWithChildren
-  '/_authenticated/alarms': typeof AuthenticatedAlarmsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
-  '/_authenticated/report/$reportKey': typeof AuthenticatedReportReportKeyRoute
-  '/_authenticated/report/list': typeof AuthenticatedReportListRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/login'
-    | '/report'
-    | '/alarms'
-    | '/dashboard'
-    | '/home'
-    | '/settings'
-    | '/report/$reportKey'
-    | '/report/list'
+  fullPaths: '/' | '/login' | '/dashboard' | '/home' | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/login'
-    | '/report'
-    | '/alarms'
-    | '/dashboard'
-    | '/home'
-    | '/settings'
-    | '/report/$reportKey'
-    | '/report/list'
+  to: '/' | '/login' | '/dashboard' | '/home' | '/settings'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/login'
-    | '/_authenticated/report'
-    | '/_authenticated/alarms'
     | '/_authenticated/dashboard'
     | '/_authenticated/home'
     | '/_authenticated/settings'
-    | '/_authenticated/report/$reportKey'
-    | '/_authenticated/report/list'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -152,11 +92,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -166,18 +106,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/home': {
@@ -187,71 +127,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHomeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/alarms': {
-      id: '/_authenticated/alarms'
-      path: '/alarms'
-      fullPath: '/alarms'
-      preLoaderRoute: typeof AuthenticatedAlarmsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/report': {
-      id: '/_authenticated/report'
-      path: '/report'
-      fullPath: '/report'
-      preLoaderRoute: typeof AuthenticatedReportRouteRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/report/list': {
-      id: '/_authenticated/report/list'
-      path: '/list'
-      fullPath: '/report/list'
-      preLoaderRoute: typeof AuthenticatedReportListRouteImport
-      parentRoute: typeof AuthenticatedReportRouteRoute
-    }
-    '/_authenticated/report/$reportKey': {
-      id: '/_authenticated/report/$reportKey'
-      path: '/$reportKey'
-      fullPath: '/report/$reportKey'
-      preLoaderRoute: typeof AuthenticatedReportReportKeyRouteImport
-      parentRoute: typeof AuthenticatedReportRouteRoute
     }
   }
 }
-
-interface AuthenticatedReportRouteRouteChildren {
-  AuthenticatedReportReportKeyRoute: typeof AuthenticatedReportReportKeyRoute
-  AuthenticatedReportListRoute: typeof AuthenticatedReportListRoute
-}
-
-const AuthenticatedReportRouteRouteChildren: AuthenticatedReportRouteRouteChildren =
-  {
-    AuthenticatedReportReportKeyRoute: AuthenticatedReportReportKeyRoute,
-    AuthenticatedReportListRoute: AuthenticatedReportListRoute,
-  }
-
-const AuthenticatedReportRouteRouteWithChildren =
-  AuthenticatedReportRouteRoute._addFileChildren(
-    AuthenticatedReportRouteRouteChildren,
-  )
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedReportRouteRoute: typeof AuthenticatedReportRouteRouteWithChildren
-  AuthenticatedAlarmsRoute: typeof AuthenticatedAlarmsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedReportRouteRoute: AuthenticatedReportRouteRouteWithChildren,
-  AuthenticatedAlarmsRoute: AuthenticatedAlarmsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
