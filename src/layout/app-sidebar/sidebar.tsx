@@ -8,7 +8,6 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  sidebarMenuButtonVariants,
   SidebarMenuItem,
   SidebarRail,
   useSidebar,
@@ -16,10 +15,9 @@ import {
 import { cn } from "@/lib/utils";
 import { TeamSwitcher } from "@/components/tenant-switcher";
 import { TENANTS } from "@/data/tenants";
-import { NavMain, SidebarLink } from "./nav-main";
+import { SidebarLink } from "./nav-main";
 import { APP_ROUTES } from "@/data/routes";
 import { getBoolEnv } from "@/utils/env-helper";
-import { Button } from "@/components/ui/button";
 import { DynamicIcon } from "@/components/ui/dynamic-icon";
 import { Atom } from "lucide-react";
 import { Link, useRouteContext } from "@tanstack/react-router";
@@ -29,7 +27,7 @@ export function AppSidebar() {
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
   const useTenants = getBoolEnv("VITE_USE_TENANTS");
-  const { auth } = useRouteContext({ from: "/_authenticated" })
+  const { auth } = useRouteContext({ from: "/_authenticated" });
   const { user } = auth;
 
   if (!user) return null;
@@ -37,16 +35,17 @@ export function AppSidebar() {
     <Sidebar
       variant="inset"
       collapsible="icon"
-      className={cn(isCollapsed && "items-center")}>
+      className={cn(isCollapsed && "items-center")}
+    >
       <SidebarHeader
         className={cn(
           "flex md:pt-3.5",
           isCollapsed
             ? "flex-row items-center justify-between gap-y-4 md:flex-col "
-            : "flex-row items-center justify-between"
+            : "flex-row items-center justify-between",
         )}
       >
-        {!useTenants &&
+        {!useTenants && (
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton className="w-full" asChild>
@@ -57,16 +56,22 @@ export function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
-        }
+        )}
         {useTenants && <TeamSwitcher tenants={TENANTS} />}
       </SidebarHeader>
-      <SidebarContent className={cn("gap-4 px-2 py-4",)}>
+      <SidebarContent className={cn("gap-4 px-2 py-4")}>
         <SidebarGroup>
-          {APP_ROUTES.map(item => <SidebarLink key={item.id} item={item} />)}
+          {APP_ROUTES.map((item) => (
+            <SidebarLink key={item.id} item={item} />
+          ))}
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="px-2">
-        <NavUser email={user.email} id={user.id} name={user.name ?? undefined} />
+        <NavUser
+          email={user.email}
+          id={user.id}
+          name={user.name ?? undefined}
+        />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
